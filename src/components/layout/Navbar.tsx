@@ -8,7 +8,20 @@ import { Moon, Sun, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 
-const navLinks = [
+interface NavDropdownItem {
+  name: string;
+  description: string;
+  href: string;
+}
+
+interface NavLinkItem {
+  name: string;
+  href?: string;
+  badge?: string;
+  dropdown?: NavDropdownItem[];
+}
+
+const navLinks: NavLinkItem[] = [
   { name: "Home", href: "/#home" },
   { name: "About", href: "/#about" },
   { name: "Domains", href: "/#domains" },
@@ -17,9 +30,18 @@ const navLinks = [
   { name: "Contact", href: "/#contact" },
   {
     name: "Recruitment",
+    badge: "Closed",
     dropdown: [
-      { name: "Recruitment Form", href: "/recruit" },
-      { name: "Recruitment Quiz", href: "/quiz" },
+      {
+        name: "Apply",
+        description: "Recruitment form (currently closed)",
+        href: "/recruit",
+      },
+      {
+        name: "Take the Quiz",
+        description: "Assessment quiz (currently closed)",
+        href: "/quiz",
+      },
     ],
   },
 ];
@@ -61,7 +83,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative w-10 h-10 transition-all duration-300 group-hover:scale-110">
               <Image
-                src="/WhatsApp Image 2026-05-04 at 16.38.06.jpeg"
+                src="/autovit-emblem.jpeg"
                 alt="AutoVIT Logo"
                 fill
                 className="object-contain rounded-md dark:hidden"
@@ -87,21 +109,35 @@ export default function Navbar() {
                   {link.dropdown ? (
                     <div className="relative group py-2">
                       <button
-                        className="flex items-center gap-1 font-rajdhani font-semibold text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-[#7f1d1d] transition-colors"
+                        type="button"
+                        className="flex items-center gap-1.5 font-rajdhani font-semibold text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-[#7f1d1d] transition-colors"
                       >
-                        {link.name}
+                        <span>{link.name}</span>
+                        {link.badge && (
+                          <span className="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-red-100 text-red-700 dark:bg-red-950/80 dark:text-red-300 border border-red-200 dark:border-red-900/60 leading-none">
+                            {link.badge}
+                          </span>
+                        )}
                         <ChevronDown size={14} className="transition-transform duration-300 group-hover:rotate-180" />
                       </button>
 
                       {/* Dropdown panel */}
-                      <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-48 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pointer-events-none group-hover:pointer-events-auto before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3 z-50">
+                      <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pointer-events-none group-hover:pointer-events-auto before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3 z-50">
+                        <div className="px-4 py-1.5 text-[11px] font-orbitron font-bold uppercase tracking-widest text-red-600 dark:text-red-400 border-b border-gray-100 dark:border-zinc-800 mb-1">
+                          Currently Closed
+                        </div>
                         {link.dropdown.map((subLink) => (
                           <Link
                             key={subLink.name}
                             href={subLink.href}
-                            className="block px-4 py-2 text-sm font-rajdhani font-semibold text-gray-700 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-zinc-800 hover:text-red-600 dark:hover:text-white transition-colors"
+                            className="block px-4 py-2 font-rajdhani hover:bg-red-50 dark:hover:bg-zinc-800 group/item transition-colors"
                           >
-                            {subLink.name}
+                            <div className="text-sm font-semibold text-gray-800 dark:text-gray-200 group-hover/item:text-red-600 dark:group-hover/item:text-white transition-colors">
+                              {subLink.name}
+                            </div>
+                            <div className="text-xs text-gray-500 dark:text-gray-400">
+                              {subLink.description}
+                            </div>
                           </Link>
                         ))}
                       </div>
@@ -122,6 +158,7 @@ export default function Navbar() {
 
             {/* Theme Toggle */}
             <button
+              aria-label="Toggle color theme"
               onClick={() =>
                 setTheme(theme === "dark" ? "light" : "dark")
               }
@@ -140,6 +177,7 @@ export default function Navbar() {
             
             {/* Mobile Theme Toggle */}
             <button
+              aria-label="Toggle color theme"
               onClick={() =>
                 setTheme(theme === "dark" ? "light" : "dark")
               }
@@ -154,6 +192,8 @@ export default function Navbar() {
 
             {/* Hamburger */}
             <button
+              aria-label="Toggle navigation menu"
+              aria-expanded={isOpen}
               className="text-gray-900 dark:text-white focus:outline-none"
               onClick={() => setIsOpen(!isOpen)}
             >
@@ -195,18 +235,23 @@ export default function Navbar() {
         {navLinks.map((link) => {
           if (link.dropdown) {
             return (
-              <div key={link.name} className="flex flex-col items-center gap-3">
-                <span className="font-orbitron text-xs uppercase tracking-widest font-black text-gray-400 dark:text-gray-500">
-                  {link.name}
+              <div key={link.name} className="flex flex-col items-center gap-3 text-center px-6">
+                <span className="font-orbitron text-xs uppercase tracking-widest font-black text-red-600 dark:text-red-400">
+                  {link.name}{link.badge ? ` (${link.badge})` : ""}
                 </span>
                 {link.dropdown.map((subLink) => (
                   <Link
                     key={subLink.name}
                     href={subLink.href}
                     onClick={() => setIsOpen(false)}
-                    className="font-orbitron text-xl font-bold text-gray-900 dark:text-white hover:text-red-600 transition-colors"
+                    className="flex flex-col items-center group"
                   >
-                    {subLink.name}
+                    <span className="font-orbitron text-xl font-bold text-gray-900 dark:text-white group-hover:text-red-600 transition-colors">
+                      {subLink.name}
+                    </span>
+                    <span className="font-rajdhani text-xs text-gray-500 dark:text-gray-400">
+                      {subLink.description}
+                    </span>
                   </Link>
                 ))}
               </div>

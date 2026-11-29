@@ -251,16 +251,19 @@ export default function Contact() {
                 {
                   icon: Instagram,
                   link: "https://www.instagram.com/autovit.vitc/",
+                  label: "AutoVIT on Instagram",
                 },
 
                 {
                   icon: Linkedin,
                   link: "https://www.linkedin.com/company/autovit-vit-chennai/",
+                  label: "AutoVIT on LinkedIn",
                 },
 
                 {
                   icon: Github,
                   link: "https://github.com/AUTO-VIT",
+                  label: "AutoVIT on GitHub",
                 },
               ].map((social, idx) => (
                 <a
@@ -268,6 +271,7 @@ export default function Contact() {
                   href={social.link}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={social.label}
                   className="
                   w-12 h-12
                   rounded-xl
@@ -320,30 +324,79 @@ export default function Contact() {
             >
               {/* Name + Email */}
               <div className="grid md:grid-cols-2 gap-6">
-                
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  className="
-                  bg-gray-50 dark:bg-zinc-800
-                  border border-red-600/10 dark:border-[#991b1b]/10
-                  p-4
-                  rounded-xl
-                  focus:outline-none
-                  focus:border-red-600
-                  focus:ring-2 focus:ring-red-600/20
-                  transition-all
-                  font-rajdhani
-                  text-gray-900 dark:text-white
-                  placeholder:text-gray-400
-                  "
-                  required
-                />
+                <div className="space-y-2">
+                  <label
+                    htmlFor="name"
+                    className="block font-rajdhani text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="name"
+                    type="text"
+                    placeholder="Your Name"
+                    className="
+                    w-full
+                    bg-gray-50 dark:bg-zinc-800
+                    border border-red-600/10 dark:border-[#991b1b]/10
+                    p-4
+                    rounded-xl
+                    focus:outline-none
+                    focus:border-red-600
+                    focus:ring-2 focus:ring-red-600/20
+                    transition-all
+                    font-rajdhani
+                    text-gray-900 dark:text-white
+                    placeholder:text-gray-400
+                    "
+                    required
+                  />
+                </div>
 
+                <div className="space-y-2">
+                  <label
+                    htmlFor="email"
+                    className="block font-rajdhani text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    placeholder="Your Email"
+                    className="
+                    w-full
+                    bg-gray-50 dark:bg-zinc-800
+                    border border-red-600/10 dark:border-[#991b1b]/10
+                    p-4
+                    rounded-xl
+                    focus:outline-none
+                    focus:border-red-600
+                    focus:ring-2 focus:ring-red-600/20
+                    transition-all
+                    font-rajdhani
+                    text-gray-900 dark:text-white
+                    placeholder:text-gray-400
+                    "
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Subject */}
+              <div className="space-y-2">
+                <label
+                  htmlFor="subject"
+                  className="block font-rajdhani text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
+                >
+                  Subject
+                </label>
                 <input
-                  type="email"
-                  placeholder="Your Email"
+                  id="subject"
+                  type="text"
+                  placeholder="Subject"
                   className="
+                  w-full
                   bg-gray-50 dark:bg-zinc-800
                   border border-red-600/10 dark:border-[#991b1b]/10
                   p-4
@@ -360,61 +413,64 @@ export default function Contact() {
                 />
               </div>
 
-              {/* Subject */}
-              <input
-                type="text"
-                placeholder="Subject"
-                className="
-                w-full
-                bg-gray-50 dark:bg-zinc-800
-                border border-red-600/10 dark:border-[#991b1b]/10
-                p-4
-                rounded-xl
-                focus:outline-none
-                focus:border-red-600
-                focus:ring-2 focus:ring-red-600/20
-                transition-all
-                font-rajdhani
-                text-gray-900 dark:text-white
-                placeholder:text-gray-400
-                "
-                required
-              />
-
               {/* Message */}
-              <textarea
-                placeholder="Your Message"
-                rows={5}
-                className="
-                w-full
-                bg-gray-50 dark:bg-zinc-800
-                border border-red-600/10 dark:border-[#991b1b]/10
-                p-4
-                rounded-xl
-                focus:outline-none
-                focus:border-red-600
-                focus:ring-2 focus:ring-red-600/20
-                transition-all
-                font-rajdhani
-                text-gray-900 dark:text-white
-                placeholder:text-gray-400
-                resize-none
-                "
-                required
-              ></textarea>
+              <div className="space-y-2">
+                <label
+                  htmlFor="message"
+                  className="block font-rajdhani text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  placeholder="Your Message"
+                  rows={5}
+                  className="
+                  w-full
+                  bg-gray-50 dark:bg-zinc-800
+                  border border-red-600/10 dark:border-[#991b1b]/10
+                  p-4
+                  rounded-xl
+                  focus:outline-none
+                  focus:border-red-600
+                  focus:ring-2 focus:ring-red-600/20
+                  transition-all
+                  font-rajdhani
+                  text-gray-900 dark:text-white
+                  placeholder:text-gray-400
+                  resize-none
+                  "
+                  required
+                ></textarea>
+              </div>
 
               {/* Button */}
-              <button
-                type="submit"
-                className="
-                btn-primary
-                w-full md:w-auto
-                shadow-[0_0_20px_rgba(90,18,18,0.3)]
-                hover:shadow-[0_0_30px_rgba(90,18,18,0.6)]
-                "
-              >
-                Send Message
-              </button>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <button
+                  type="submit"
+                  className="
+                  btn-primary
+                  w-full sm:w-auto
+                  shadow-[0_0_20px_rgba(90,18,18,0.3)]
+                  hover:shadow-[0_0_30px_rgba(90,18,18,0.6)]
+                  "
+                >
+                  Send Message
+                </button>
+
+                <a
+                  href="mailto:it.autovit22@gmail.com"
+                  className="
+                  btn-secondary
+                  inline-flex items-center justify-center gap-2
+                  w-full sm:w-auto
+                  dark:text-red-400
+                  "
+                >
+                  <Mail size={18} />
+                  Email Directly
+                </a>
+              </div>
             </form>
           </motion.div>
         </div>

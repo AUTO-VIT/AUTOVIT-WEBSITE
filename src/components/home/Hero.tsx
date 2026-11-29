@@ -22,7 +22,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative z-10 min-h-screen flex items-center pt-24 lg:pt-0 overflow-hidden bg-transparent transition-colors duration-500">
+    <section id="home" className="relative z-10 min-h-[82vh] lg:min-h-[86vh] pb-8 flex items-center pt-24 lg:pt-0 overflow-hidden bg-transparent transition-colors duration-500">
       <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center z-10 py-12">
         <motion.div 
           variants={containerVariants}
@@ -63,12 +63,12 @@ export default function Hero() {
 >
   Robotics | Automation | Innovation
 </motion.p>
-          <motion.p variants={itemVariants} className="text-gray-600 dark:text-gray-300 text-base sm:text-lg xl:text-xl max-w-lg mb-10 font-rajdhani leading-relaxed mx-auto lg:mx-0">
-            Where Technology Meets Innovation. Join us in shaping the future of robotics, automation, and mechanical engineering.
+          <motion.p variants={itemVariants} className="text-gray-700 dark:text-gray-200 text-base sm:text-lg xl:text-xl max-w-lg mb-10 font-rajdhani leading-relaxed mx-auto lg:mx-0">
+            Where Technology Meets Innovation. Join us in shaping the future of robotics and automation.
           </motion.p>
           <motion.div variants={itemVariants} className="flex flex-wrap gap-4 justify-center lg:justify-start">
-            <Link href="/recruit" className="btn-primary">
-              Join the Club
+            <Link href="/#contact" className="btn-primary">
+              Recruitment Closed — Follow for Updates
             </Link>
             <Link href="/#events" className="btn-secondary">
               View Events

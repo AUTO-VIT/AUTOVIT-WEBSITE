@@ -4,10 +4,11 @@ import { useState, useEffect, useRef } from "react";
 import { ref, get, set, serverTimestamp, onValue } from "firebase/database";
 import { rtdb } from "@/lib/firebase";
 import Image from "next/image";
+import Link from "next/link";
 import Footer from "@/components/layout/Footer";
 import ParticlesBackground from "@/components/ParticlesBackground";
 import { cn } from "@/lib/utils";
-import { CheckCircle2, AlertCircle, Clock, Lock, ArrowRight, User } from "lucide-react";
+import { CheckCircle2, AlertCircle, Clock, Lock, ArrowRight, User, Instagram, Linkedin, Github, Mail } from "lucide-react";
 
 interface Question {
   id: string;
@@ -312,16 +313,65 @@ export default function QuizPage() {
       <main className="relative min-h-screen bg-white dark:bg-black flex flex-col items-center justify-center px-6 text-center font-rajdhani overflow-hidden">
         <ParticlesBackground />
         <div className="absolute w-[600px] h-[600px] bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <h1 className="font-orbitron text-5xl font-black uppercase tracking-tighter text-gray-900 dark:text-white">
-            Quiz Closed
-          </h1>
-          <p className="text-red-600 font-bold uppercase tracking-widest text-sm">
-            The recruitment quiz is currently closed.
-          </p>
-          <p className="text-gray-500 dark:text-gray-400 max-w-md">
-            Please check back later or contact the AutoVIT team for more information.
-          </p>
+        <div className="relative z-10 flex flex-col items-center space-y-6">
+          <div className="space-y-4">
+            <h1 className="font-orbitron text-5xl font-black uppercase tracking-tighter text-gray-900 dark:text-white">
+              Quiz Closed
+            </h1>
+            <p className="text-red-600 font-bold uppercase tracking-widest text-sm">
+              The recruitment quiz is currently closed.
+            </p>
+            <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+              Please check back later or contact the AutoVIT team for more information.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            {[
+              {
+                icon: Instagram,
+                href: "https://www.instagram.com/autovit.vitc/",
+                label: "AutoVIT on Instagram",
+                external: true,
+              },
+              {
+                icon: Linkedin,
+                href: "https://www.linkedin.com/company/autovit-vit-chennai/",
+                label: "AutoVIT on LinkedIn",
+                external: true,
+              },
+              {
+                icon: Github,
+                href: "https://github.com/AUTO-VIT",
+                label: "AutoVIT on GitHub",
+                external: true,
+              },
+              {
+                icon: Mail,
+                href: "mailto:it.autovit22@gmail.com",
+                label: "Email AutoVIT",
+                external: false,
+              },
+            ].map((item, idx) => (
+              <a
+                key={idx}
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+                aria-label={item.label}
+                className="w-12 h-12 rounded-xl border border-red-600/20 bg-white/60 dark:bg-zinc-900/70 backdrop-blur-sm flex justify-center items-center text-gray-700 dark:text-gray-300 hover:bg-red-600 hover:text-white hover:border-red-600 hover:shadow-[0_0_20px_rgba(90,18,18,0.4)] transition-all duration-300"
+              >
+                <item.icon size={20} />
+              </a>
+            ))}
+          </div>
+
+          <Link
+            href="/"
+            className="btn-primary shadow-[0_0_20px_rgba(90,18,18,0.3)] hover:shadow-[0_0_30px_rgba(90,18,18,0.6)]"
+          >
+            GO BACK HOME
+          </Link>
         </div>
       </main>
     );
@@ -342,7 +392,7 @@ export default function QuizPage() {
             <div className="flex items-center gap-4 mb-10 justify-center">
               <div className="w-14 h-14 bg-white dark:bg-zinc-900 flex items-center justify-center rounded-xl border border-gray-200 dark:border-zinc-700 shadow-sm overflow-hidden p-1">
                 <Image
-                  src="/WhatsApp Image 2026-05-04 at 16.38.06.jpeg"
+                  src="/autovit-emblem.jpeg"
                   alt="AutoVIT Logo"
                   width={42}
                   height={42}

@@ -25,6 +25,10 @@ import { cn } from "@/lib/utils";
 import {
   CheckCircle2,
   AlertCircle,
+  Instagram,
+  Linkedin,
+  Github,
+  Mail,
 } from "lucide-react";
 
 const domains = [
@@ -260,7 +264,7 @@ export default function RecruitPage() {
               "
             >
               <Image
-                src="/WhatsApp Image 2026-05-04 at 16.38.06.jpeg"
+                src="/autovit-emblem.jpeg"
                 alt="AutoVIT Logo"
                 width={42}
                 height={42}
@@ -348,6 +352,59 @@ export default function RecruitPage() {
               >
                 Thank you for your interest! The recruitment form is currently closed. Keep an eye on our social media for future updates.
               </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 mb-8">
+                {[
+                  {
+                    icon: Instagram,
+                    href: "https://www.instagram.com/autovit.vitc/",
+                    label: "AutoVIT on Instagram",
+                    external: true,
+                  },
+                  {
+                    icon: Linkedin,
+                    href: "https://www.linkedin.com/company/autovit-vit-chennai/",
+                    label: "AutoVIT on LinkedIn",
+                    external: true,
+                  },
+                  {
+                    icon: Github,
+                    href: "https://github.com/AUTO-VIT",
+                    label: "AutoVIT on GitHub",
+                    external: true,
+                  },
+                  {
+                    icon: Mail,
+                    href: "mailto:it.autovit22@gmail.com",
+                    label: "Email AutoVIT",
+                    external: false,
+                  },
+                ].map((item, idx) => (
+                  <a
+                    key={idx}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    aria-label={item.label}
+                    className="
+                    w-12 h-12
+                    rounded-xl
+                    border border-red-600/20
+                    bg-white/60 dark:bg-zinc-900/70
+                    backdrop-blur-sm
+                    flex justify-center items-center
+                    text-gray-700 dark:text-gray-300
+                    hover:bg-red-600
+                    hover:text-white
+                    hover:border-red-600
+                    hover:shadow-[0_0_20px_rgba(90,18,18,0.4)]
+                    transition-all duration-300
+                    "
+                  >
+                    <item.icon size={20} />
+                  </a>
+                ))}
+              </div>
 
               <Link
                 href="/"

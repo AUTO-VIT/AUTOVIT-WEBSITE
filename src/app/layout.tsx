@@ -23,6 +23,7 @@ const orbitron = Orbitron({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://autovit-vitc.web.app"),
   title: "AutoVIT - Robotics & Automation Club",
   description:
     "Where Technology Meets Innovation. Join us in shaping the future of robotics and automation.",
@@ -30,6 +31,29 @@ export const metadata: Metadata = {
     icon: "/autovit-logo.jpeg",
     shortcut: "/autovit-logo.jpeg",
     apple: "/autovit-logo.jpeg",
+  },
+  openGraph: {
+    title: "AutoVIT - Robotics & Automation Club",
+    description:
+      "Where Technology Meets Innovation. Join us in shaping the future of robotics and automation.",
+    url: "https://autovit-vitc.web.app",
+    siteName: "AutoVIT",
+    images: [
+      {
+        url: "/autovit-logo.jpeg",
+        width: 512,
+        height: 512,
+        alt: "AutoVIT Logo",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "AutoVIT - Robotics & Automation Club",
+    description:
+      "Where Technology Meets Innovation. Join us in shaping the future of robotics and automation.",
+    images: ["/autovit-logo.jpeg"],
   },
 };
 

@@ -9,6 +9,8 @@ import {
   Clock,
   MapPin,
   Inbox,
+  Instagram,
+  Mail,
 } from "lucide-react";
 
 import {
@@ -32,25 +34,39 @@ export default function Events() {
 
   useEffect(() => {
     const eventsRef = ref(rtdb, "events");
-
-    const unsubscribe = onValue(eventsRef, (snapshot) => {
-      const data = snapshot.val();
-
-      if (data) {
-        const eventsData = Object.keys(data).map((key) => ({
-          id: key,
-          ...data[key],
-        })) as Event[];
-
-        setEvents(eventsData.reverse());
-      } else {
-        setEvents([]);
-      }
-
+    const timeoutId = setTimeout(() => {
       setLoading(false);
-    });
+    }, 8000);
 
-    return () => unsubscribe();
+    const unsubscribe = onValue(
+      eventsRef,
+      (snapshot) => {
+        clearTimeout(timeoutId);
+        const data = snapshot.val();
+
+        if (data) {
+          const eventsData = Object.keys(data).map((key) => ({
+            id: key,
+            ...data[key],
+          })) as Event[];
+
+          setEvents(eventsData.reverse());
+        } else {
+          setEvents([]);
+        }
+
+        setLoading(false);
+      },
+      () => {
+        clearTimeout(timeoutId);
+        setLoading(false);
+      }
+    );
+
+    return () => {
+      clearTimeout(timeoutId);
+      unsubscribe();
+    };
   }, []);
 
   return (
@@ -122,7 +138,7 @@ export default function Events() {
 
             <p
               className="
-              text-gray-600 dark:text-gray-400
+              text-gray-600 dark:text-gray-300
               font-rajdhani
               uppercase
               tracking-widest
@@ -175,7 +191,7 @@ export default function Events() {
                   bg-white/80 dark:bg-zinc-900/80
                   backdrop-blur-md
                   rounded-2xl
-                  border border-red-600/10 dark:border-[#991b1b]/20
+                  border border-gray-200 dark:border-[#991b1b]/30
                   overflow-hidden
                   group
                   transition-all duration-500
@@ -230,7 +246,7 @@ export default function Events() {
 
                     <p
                       className="
-                      text-gray-700 dark:text-gray-300
+                      text-gray-700 dark:text-gray-200
                       font-rajdhani
                       text-lg
                       mb-8
@@ -243,7 +259,7 @@ export default function Events() {
                     {/* Meta */}
                     <div className="space-y-4">
                       
-                      <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
+                      <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                         <Calendar
                           size={18}
                           className="text-red-600"
@@ -262,7 +278,7 @@ export default function Events() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
+                      <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                         <Clock
                           size={18}
                           className="text-red-600"
@@ -281,7 +297,7 @@ export default function Events() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
+                      <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                         <MapPin
                           size={18}
                           className="text-red-600"
@@ -307,7 +323,7 @@ export default function Events() {
                     className="
                     bg-gray-50/60 dark:bg-zinc-900/60
                     px-8 py-4
-                    border-t border-red-600/10 dark:border-[#991b1b]/10
+                    border-t border-gray-200 dark:border-[#991b1b]/20
                     flex justify-end
                     mt-auto
                     "
@@ -365,14 +381,20 @@ export default function Events() {
             className="
             flex flex-col
             items-center justify-center
-            py-20
-            text-gray-400 dark:text-gray-500
+            py-16 px-6
+            text-center
+            bg-white/60 dark:bg-zinc-900/60
+            backdrop-blur-md
+            border border-gray-200 dark:border-[#991b1b]/30
+            rounded-2xl
+            max-w-2xl mx-auto
             gap-4
             "
           >
             <Inbox
-              size={64}
-              strokeWidth={1}
+              size={56}
+              strokeWidth={1.25}
+              className="text-red-600 dark:text-red-500"
             />
 
             <p
@@ -382,10 +404,34 @@ export default function Events() {
               font-bold
               uppercase
               tracking-widest
+              text-gray-900 dark:text-white
               "
             >
               Stay tuned for exciting updates!
             </p>
+
+            <p className="font-rajdhani text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-md">
+              New workshops, competitions, and tech sessions are announced regularly. Follow us on Instagram or reach out to collaborate.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
+              <a
+                href="https://www.instagram.com/autovit.vitc/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-red-600 hover:bg-red-700 text-white font-orbitron text-xs font-bold uppercase tracking-widest transition-colors"
+              >
+                <Instagram size={16} />
+                Follow on Instagram
+              </a>
+              <a
+                href="/#contact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-gray-900 dark:text-gray-200 hover:border-red-600 hover:text-red-600 dark:hover:border-red-500 dark:hover:text-red-400 font-orbitron text-xs font-bold uppercase tracking-widest transition-colors"
+              >
+                <Mail size={16} />
+                Contact Us
+              </a>
+            </div>
           </motion.div>
         )}
       </div>

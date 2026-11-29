@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ref, onValue } from "firebase/database";
 import { rtdb } from "@/lib/firebase";
 import { convertDriveUrl } from "@/lib/driveUrl";
+import { Image as ImageIcon } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface AboutImage {
@@ -91,8 +92,17 @@ export default function About() {
                             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         ) : (
-                          <div className="absolute inset-0 flex items-center justify-center text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 group-hover:text-red-600 dark:group-hover:text-red-500 transition-colors">
-                            IMAGE {i + 1}
+                          <div
+                            role="img"
+                            aria-label={img.alt || `AutoVIT Showcase ${i + 1}`}
+                            className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center bg-gradient-to-br from-red-600/5 via-transparent to-zinc-900/5 dark:from-red-900/20 dark:to-zinc-900/40"
+                          >
+                            <div className="w-10 h-10 rounded-full bg-red-600/10 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400 group-hover:scale-110 transition-transform duration-300">
+                              <ImageIcon className="w-5 h-5" aria-hidden="true" />
+                            </div>
+                            <span className="font-orbitron text-[10px] font-bold uppercase tracking-widest text-gray-600 dark:text-gray-300 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
+                              Club Highlight {i + 1}
+                            </span>
                           </div>
                         )}
                       </motion.div>

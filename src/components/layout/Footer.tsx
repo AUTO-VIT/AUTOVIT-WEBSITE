@@ -48,7 +48,7 @@ export default function Footer() {
               "
             >
               <Image
-                src="/WhatsApp Image 2026-05-04 at 16.38.06.jpeg"
+                src="/autovit-emblem.jpeg"
                 alt="AutoVIT Logo"
                 width={36}
                 height={36}
@@ -95,31 +95,45 @@ export default function Footer() {
             transition-colors
             "
           >
-            © {currentYear} AutoVIT - VIT University.
+            © {currentYear} AutoVIT - VIT Chennai.
             All rights reserved.
           </p>
 
           {/* Links */}
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6">
             
             {[
               {
                 name: "Home",
                 href: "/#home",
               },
-
               {
                 name: "About",
                 href: "/#about",
               },
-
               {
-                name: "Join",
+                name: "Domains",
+                href: "/#domains",
+              },
+              {
+                name: "Events",
+                href: "/#events",
+              },
+              {
+                name: "Team",
+                href: "/#team",
+              },
+              {
+                name: "Contact",
+                href: "/#contact",
+              },
+              {
+                name: "Recruitment",
                 href: "/recruit",
               },
-            ].map((link, idx) => (
+            ].map((link) => (
               <Link
-                key={idx}
+                key={link.name}
                 href={link.href}
                 className="
                 text-gray-600 dark:text-gray-400

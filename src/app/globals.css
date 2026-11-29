@@ -71,12 +71,12 @@ html.dark body {
   font-rajdhani
   font-bold
 
-  text-red-600
-  dark:text-[#991b1b]
+  text-red-700
+  dark:text-red-400
 
   border
-  border-red-600/20
-  dark:border-[#991b1b]/30
+  border-red-600/50
+  dark:border-[#b91c1c]/60
 
   hover:bg-red-600
   dark:hover:bg-[#991b1b]
@@ -89,7 +89,13 @@ html.dark body {
   uppercase
   tracking-widest
 
-  dark:hover:border-[#b91c1c]/40;
+  inline-flex
+  items-center
+  justify-center
+  gap-2
+
+  hover:border-red-600
+  dark:hover:border-[#b91c1c];
 }
 }
 

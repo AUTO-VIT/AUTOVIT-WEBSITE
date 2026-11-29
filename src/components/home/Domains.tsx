@@ -20,7 +20,7 @@ const domains = [
     title: "Automobile",
     desc: "Work on electric vehicles, autonomous driving systems, and automotive electronics.",
     icon: Car,
-    points: ["Electric Vehicle Design", "Autonomous Systems", "Engine Management", "Vehicle Dynamics"],
+    points: ["Electric Vehicle Design", "ADAS & Vehicle Autonomy", "Engine Management", "Vehicle Dynamics"],
   },
   {
     title: "Electronics",
@@ -83,7 +83,7 @@ export default function Domains() {
               key={idx} 
               variants={itemVariants}
               whileHover={{ y: -10 }}
-              className="bg-white/40 dark:bg-zinc-900/60 backdrop-blur-md border border-red-600/10 dark:border-[#991b1b]/20 p-8 rounded-sm group hover:border-red-600/50 dark:hover:border-[#991b1b]/40 hover:shadow-xl dark:hover:shadow-red-500/20 transition-all duration-500 relative overflow-hidden"
+              className="bg-white/40 dark:bg-zinc-900/60 backdrop-blur-md border border-gray-200 dark:border-[#991b1b]/30 p-8 rounded-sm group hover:border-red-600/50 dark:hover:border-[#991b1b]/40 hover:shadow-xl dark:hover:shadow-red-500/20 transition-all duration-500 relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-1 h-0 bg-red-600 group-hover:h-full transition-all duration-500"></div>
               <div className="text-red-600 text-4xl mb-6 group-hover:scale-110 transition-transform duration-500 origin-left">
@@ -92,12 +92,12 @@ export default function Domains() {
               <h3 className="font-orbitron text-2xl font-bold text-gray-900 dark:text-white mb-4 uppercase tracking-tight group-hover:text-red-600 dark:group-hover:text-red-500 transition-colors">
                 {domain.title}
               </h3>
-              <p className="text-gray-600 dark:text-gray-300 font-rajdhani text-lg mb-6 leading-relaxed">
+              <p className="text-gray-600 dark:text-gray-200 font-rajdhani text-lg mb-6 leading-relaxed">
                 {domain.desc}
               </p>
               <ul className="space-y-2">
                 {domain.points.map((point, i) => (
-                  <li key={i} className="flex items-center gap-2 text-gray-500 dark:text-gray-400 font-rajdhani text-sm group-hover:text-gray-900 dark:group-hover:text-gray-200 transition-colors">
+                  <li key={i} className="flex items-center gap-2 text-gray-700 dark:text-gray-300 font-rajdhani text-sm group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
                     <div className="w-1.5 h-1.5 bg-red-600 rounded-full"></div>
                     {point}
                   </li>
